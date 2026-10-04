@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charlie — Student Developer</title>
+  <meta name="description" content="Charlie is a high school developer from Wisconsin building web apps, tools, and games. See projects and get in touch." />
+  <meta property="og:title" content="Charlie — Student Developer" />
+  <meta property="og:description" content="Web apps, tools, and games built by a high school developer from Wisconsin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b8cff'/><text x='50' y='68' font-size='56' font-family='monospace' font-weight='bold' text-anchor='middle' fill='white'>C</text></svg>" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">&lt;charlie /&gt;</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" aria-label="Toggle light/dark mode">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <p class="eyebrow">Hi there, I'm</p>
+      <h1>Charlie<span class="accent">.</span></h1>
+      <p class="tagline">
+        I'm a high school developer from <strong>Wisconsin</strong>. I build
+        web apps, browser tools, and games, mostly with
+        <span class="typed" aria-live="polite">TypeScript</span>.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">See my projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <ul class="stats">
+        <li><strong>50+</strong><span>GitHub repos</span></li>
+        <li><strong>4</strong><span>live sites</span></li>
+        <li><strong>2023</strong><span>started coding on GitHub</span></li>
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container">
+      <h2 class="section-title"><span class="num">01</span> About me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a student who loves building things for the web. What started as
+            HTML pages turned into full apps with databases, logins, maps, and
+            live data. I like projects that are useful (a screenshot editor, a
+            weather alert dashboard) and projects that are just fun (a
+            first-person liminal-space maze).
+          </p>
+          <p>
+            Outside of my own projects, I work on <strong>scouting for FRC Team
+            2506, Saber Robotics</strong>, helping our team collect and use match
+            data. I'm also really into <strong>weather</strong>, <strong>roads
+            and highways</strong>, and I know a <em>lot</em> about
+            <strong>roller coasters</strong>.
+          </p>
+          <p>Right now I'm learning <strong>C, C++, and Kotlin</strong>.</p>
+        </div>
+        <ul class="facts">
+          <li><span>📍</span> Wisconsin, USA</li>
+          <li><span>🎓</span> High school student</li>
+          <li><span>🤖</span> FRC Team 2506 scouting</li>
+          <li><span>🌪️</span> Weather nerd</li>
+          <li><span>🎢</span> Roller coaster expert</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <h2 class="section-title"><span class="num">02</span> Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="app">Web apps</button>
+        <button class="filter" data-filter="game">Games</button>
+        <button class="filter" data-filter="tool">Tools & tweaks</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card featured" data-tags="app tool">
+          <div class="card-top"><span class="card-icon">📸</span><span class="badge live">Live</span></div>
+          <h3>SnapShotPro</h3>
+          <p>A screenshot studio that runs fully in your browser. Drop in a screen grab and add device mockups, backgrounds, annotations, color grading, and motion, then export. Free, with no account, and nothing gets uploaded.</p>
+          <ul class="tech"><li>JavaScript</li><li>PWA</li><li>Chrome extension</li></ul>
+          <div class="card-links">
+            <a href="https://snapshotpro.xyz" target="_blank" rel="noopener">Visit site ↗</a>
+            <a href="https://github.com/I-794/SnapShotPro" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card featured" data-tags="app">
+          <div class="card-top"><span class="card-icon">🌪️</span></div>
+          <h3>Hook Echo</h3>
+          <p>A severe weather dashboard built around a map. It shows live National Weather Service alerts, animated radar, and current conditions, and sends browser notifications when a new warning hits your saved location.</p>
+          <ul class="tech"><li>Next.js</li><li>TypeScript</li><li>MapLibre</li><li>Tailwind</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/I-794/Hook-Echo" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="app">
+          <div class="card-top"><span class="card-icon">💬</span></div>
+          <h3>Chorus</h3>
+          <p>Chat with GPT, Claude, and Gemini in one place. Every reply shows what it cost, and each user gets a daily spending cap and a rate limit.</p>
+          <ul class="tech"><li>Next.js</li><li>Postgres</li><li>Drizzle</li><li>Auth.js</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/I-794/Chorus" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="app">
+          <div class="card-top"><span class="card-icon">📱</span></div>
+          <h3>iOS 27 Simulator</h3>
+          <p>An interactive iPhone you can use in the browser. It boots to a Lock Screen and runs a connected set of apps, a Siri-style assistant, Control Center, and gestures, all sharing one simulated OS state.</p>
+          <ul class="tech"><li>TypeScript</li><li>Vite</li><li>Vitest</li><li>Playwright</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/I-794/iOS27Simulator" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="app">
+          <div class="card-top"><span class="card-icon">🗳️</span><span class="badge live">Live</span></div>
+          <h3>Voteorium</h3>
+          <p>Vote on everything. Submit items into categories, upvote or downvote them, and watch live leaderboards with Hot, Top, and New sorting, plus comment threads.</p>
+          <ul class="tech"><li>Next.js</li><li>Supabase</li><li>Tailwind</li></ul>
+          <div class="card-links">
+            <a href="https://voteorium.vercel.app" target="_blank" rel="noopener">Visit site ↗</a>
+            <a href="https://github.com/I-794/Voteorium" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="app">
+          <div class="card-top"><span class="card-icon">🛣️</span><span class="badge live">Live</span></div>
+          <h3>Multiplex</h3>
+          <p>A reference atlas for the U.S. Interstate Highway System, with a searchable route database, a route-number decoder, a history of the system, and a page for every route.</p>
+          <ul class="tech"><li>HTML</li><li>CSS</li><li>Node static generator</li></ul>
+          <div class="card-links">
+            <a href="https://interstate-index.vercel.app" target="_blank" rel="noopener">Visit site ↗</a>
+            <a href="https://github.com/I-794/Multiplex" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game">
+          <div class="card-top"><span class="card-icon">🟨</span><span class="badge live">Live</span></div>
+          <h3>Liminal Space Generator</h3>
+          <p>Wander through a randomly generated fluorescent maze in first person while something hunts the halls. You can share the exact same maze by copying its link.</p>
+          <ul class="tech"><li>TypeScript</li><li>Vite</li><li>3D</li></ul>
+          <div class="card-links">
+            <a href="https://liminal-space-generator.vercel.app" target="_blank" rel="noopener">Play ↗</a>
+            <a href="https://github.com/I-794/LiminalSpaceGenerator" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game">
+          <div class="card-top"><span class="card-icon">🚪</span></div>
+          <h3>Backrooms</h3>
+          <p>A Backrooms-inspired horror experience called "Threshold", built around eerie, endless, empty hallways.</p>
+          <ul class="tech"><li>Game</li><li>Horror</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/I-794/backrooms" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="tool">
+          <div class="card-top"><span class="card-icon">🎨</span></div>
+          <h3>Discord Themes</h3>
+          <p>Custom color themes for Discord on iOS (Bunny, BT Loader, and Kettu), plus a small Python script that swaps colors across theme files.</p>
+          <ul class="tech"><li>JSON</li><li>Python</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/I-794/iOSDiscordThemes" target="_blank" rel="noopener">iOS themes</a>
+            <a href="https://github.com/I-794/BunnyThemes" target="_blank" rel="noopener">Bunny themes</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="tool">
+          <div class="card-top"><span class="card-icon">🦋</span></div>
+          <h3>Fix Bluesky Shortcut</h3>
+          <p>An iOS Shortcut that fixes Bluesky links so they show proper previews when you share them in chats.</p>
+          <ul class="tech"><li>iOS Shortcuts</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/I-794/Fix-Bluesky-Shortcut" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="more">
+        There's more on GitHub, including ChatRooms, a notes app, and a road trip planner:
+        <a href="https://github.com/I-794?tab=repositories" target="_blank" rel="noopener">see all my repos ↗</a>
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <h2 class="section-title"><span class="num">03</span> Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li class="learning">C</li><li class="learning">C++</li><li class="learning">Kotlin</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Frameworks</h3>
+          <ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Vite</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data & Backend</h3>
+          <ul class="chips"><li>Postgres</li><li>Supabase</li><li>Drizzle ORM</li><li>REST APIs</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="chips"><li>Git & GitHub</li><li>Vercel</li><li>Playwright</li><li>Vitest</li></ul>
+        </div>
+      </div>
+      <p class="legend"><span class="dot"></span> = currently learning</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <h2 class="section-title"><span class="num">04</span> Contact</h2>
+      <div class="contact-card">
+        <p class="contact-lead">Want to talk about a project, robotics, or weather? Send me a message!</p>
+        <div class="email-row">
+          <a class="btn btn-primary" href="mailto:cplichterman@proton.me">✉️ cplichterman@proton.me</a>
+          <button class="btn btn-ghost copy-btn" data-copy="cplichterman@proton.me">Copy email</button>
+        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/I-794" target="_blank" rel="noopener"><span>GitHub</span>@I-794</a></li>
+          <li><a href="https://twitter.com/whylifeis4" target="_blank" rel="noopener"><span>X / Twitter</span>@whylifeis4</a></li>
+          <li><a href="https://instagram.com/whylifeis4" target="_blank" rel="noopener"><span>Instagram</span>@whylifeis4</a></li>
+          <li><a href="https://youtube.com/@WhyLifeIs4" target="_blank" rel="noopener"><span>YouTube</span>@WhyLifeIs4</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> Charlie · Built with HTML, CSS & JavaScript</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
