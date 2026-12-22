@@ -347,7 +347,7 @@ export function createScene(canvas, opts = {}) {
   function render(time, passes = 1, keep = 0.35, fixedFlash) {
     const S = skyAt(cam.drive);
     S.storm = [S.storm[0] * (cam.narrow ? 0.62 : 1), S.storm[1] * (cam.narrow ? 1.12 : 1)];
-// Milwaukee's clouds dull the sky, but always lift before the final exit.
+    // Milwaukee's clouds dull the sky, but always lift before the final exit.
     const lift = 1 - Math.min(1, Math.max(0, (cam.drive - 0.7) / 0.25)), cloud = tint.cloud * lift, cool = tint.cool * lift;
     if (cloud || cool) { S.zen = mix(S.zen, lin("#46505c"), cloud * 0.35); S.mid = mix(S.mid, lin("#6c727b"), cloud * 0.35); S.hor = mix(S.hor, lin("#c9a58c", 1.1), cloud * 0.3 + cool * 0.12); }
     const win = windowFor();
