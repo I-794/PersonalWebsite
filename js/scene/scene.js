@@ -347,7 +347,9 @@ export function createScene(canvas, opts = {}) {
   function render(time, passes = 1, keep = 0.35, fixedFlash) {
     const S = skyAt(cam.drive);
     S.storm = [S.storm[0] * (cam.narrow ? 0.62 : 1), S.storm[1] * (cam.narrow ? 1.12 : 1)];
-    if (tint.cloud || tint.cool) { S.zen = mix(S.zen, lin("#4a535f"), tint.cloud * 0.35); S.mid = mix(S.mid, lin("#767c85"), tint.cloud * 0.35); S.hor = mix(S.hor, lin("#c9a58c", 1.1), tint.cloud * 0.3 + tint.cool * 0.12); }
+// Milwaukee's clouds dull the sky, but always lift before the final exit.
+    const lift = 1 - Math.min(1, Math.max(0, (cam.drive - 0.7) / 0.25)), cloud = tint.cloud * lift, cool = tint.cool * lift;
+    if (cloud || cool) { S.zen = mix(S.zen, lin("#46505c"), cloud * 0.35); S.mid = mix(S.mid, lin("#6c727b"), cloud * 0.35); S.hor = mix(S.hor, lin("#c9a58c", 1.1), cloud * 0.3 + cool * 0.12); }
     const win = windowFor();
     const fl = fixedFlash ?? lightning(time, cam.drive);
     traceStorm(S, win, time, fl, passes, keep);
@@ -356,7 +358,7 @@ export function createScene(canvas, opts = {}) {
     gl.useProgram(viewP.p);
     bindTex(0, gl.TEXTURE_2D, hist[cur]); bindTex(1, gl.TEXTURE_3D, noise);
     const pix = [(win[2] - win[0]) / W, (win[3] - win[1]) / H];
-    set(viewP, { uStormTex: 0, uN: 1, uWin: win, uPix: pix, uZen: S.zen, uMid: S.mid, uHor: S.hor, uFar: S.far, uGround: S.ground, uRoadC: S.road, uSun: SUN, uTime: time, uTravel: cam.travel % 25620, uSpeed: Math.abs(cam.speed), uStars: S.stars, uFlashSky: fl, uExposure: S.exp, uCamH: 2.1, uCamX: 1.87, uCloudy: tint.cloud });
+    set(viewP, { uStormTex: 0, uN: 1, uWin: win, uPix: pix, uZen: S.zen, uMid: S.mid, uHor: S.hor, uFar: S.far, uGround: S.ground, uRoadC: S.road, uSun: SUN, uTime: time, uTravel: cam.travel % 25620, uSpeed: Math.abs(cam.speed), uStars: S.stars, uFlashSky: fl, uExposure: S.exp, uCamH: 2.1, uCamX: 1.87, uCloudy: cloud });
     tri();
     roadside(time, S, pix[1]);
     if (n) {

@@ -49,7 +49,7 @@ p { text-wrap: pretty; }
 .scene[data-show="near"] [data-still="near"] img, .scene[data-show="clear"] .still img { opacity: 1; }
 
 /* ---------- top ---------- */
-.top { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--gutter); }
+.top { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--gutter) 44px; background: linear-gradient(rgb(18 27 37 / .5), rgb(18 27 37 / .34) 55%, transparent); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font: 700 1.25rem/1 var(--display); text-decoration: none; }
 .brand span { padding-top: .18em; }
 .shield { width: 42px; height: 42px; }
@@ -59,7 +59,7 @@ p { text-wrap: pretty; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; padding: 118px var(--gutter) 0; }
-.hero::before { content: ""; position: absolute; inset: 0 auto auto 0; width: min(1000px, 100%); height: 78svh; z-index: -1; background: radial-gradient(100% 100% at 0 0, rgb(18 27 37 / .88), rgb(18 27 37 / .74) 45%, rgb(18 27 37 / .42) 68%, transparent); }
+.hero::before { content: ""; position: absolute; inset: 0 auto auto 0; width: min(1000px, 100%); height: 78svh; z-index: -1; background: radial-gradient(100% 100% at 0 0, rgb(18 27 37 / .88), rgb(18 27 37 / .8) 45%, rgb(18 27 37 / .56) 68%, transparent); }
 .hero-text { max-width: 41rem; }
 .hero h1 span { display: block; }
 .hero h1 { font-size: clamp(2.75rem, 5.5vw, 4.9rem); font-weight: 800; line-height: .99; letter-spacing: -.028em; }
@@ -260,7 +260,7 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 699px) {
   body { font-size: 1.0625rem; }
-  .top { padding: 14px 16px; } .shield { width: 36px; height: 36px; }
+  .top { padding: 14px 16px 36px; } .shield { width: 36px; height: 36px; }
   .top nav { gap: 16px; font-size: 1rem; }
   .hero { padding: 88px 20px 0; }
   .hero::before { height: 60svh; background: linear-gradient(rgb(18 27 37 / .5), rgb(18 27 37 / .3) 70%, transparent); }
