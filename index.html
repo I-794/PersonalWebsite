@@ -2,256 +2,334 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Charlie — Student Developer</title>
-  <meta name="description" content="Charlie is a high school developer from Wisconsin building web apps, tools, and games. See projects and get in touch." />
-  <meta property="og:title" content="Charlie — Student Developer" />
-  <meta property="og:description" content="Web apps, tools, and games built by a high school developer from Wisconsin." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b8cff'/><text x='50' y='68' font-size='56' font-family='monospace' font-weight='bold' text-anchor='middle' fill='white'>C</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Charlie | Developer and storm spotter in Wisconsin</title>
+  <meta name="description" content="Charlie is a high school developer in Wisconsin and a certified SKYWARN spotter who wants to study meteorology. See Hook Echo, Multiplex, Glint and more." />
+  <meta name="theme-color" content="#22303f" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Charlie writes code and watches the sky" />
+  <meta property="og:description" content="High school developer and SKYWARN spotter in Wisconsin. Take a drive through what I have built." />
+  <meta property="og:url" content="https://personalwebsite-two-mauve.vercel.app/" />
+  <meta property="og:image" content="https://personalwebsite-two-mauve.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A highway at dusk running toward a supercell thunderstorm, with a green sign that reads Charlie, code and storms." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://personalwebsite-two-mauve.vercel.app/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="logo">&lt;charlie /&gt;</a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-btn" aria-label="Toggle light/dark mode">◐</button>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <!-- The drive. A still picture first, then the live scene fades in over it. -->
+  <div class="scene" aria-hidden="true">
+    <picture class="still" data-still="far"><source media="(max-width: 699px), (max-aspect-ratio: 1/1)" srcset="/assets/scene/far-tall.webp" /><img src="/assets/scene/far-wide.webp" alt="" fetchpriority="high" /></picture>
+    <picture class="still" data-still="near"><source media="(max-width: 699px), (max-aspect-ratio: 1/1)" data-srcset="/assets/scene/near-tall.webp" /><img data-src="/assets/scene/near-wide.webp" alt="" /></picture>
+    <picture class="still" data-still="clear"><source media="(max-width: 699px), (max-aspect-ratio: 1/1)" data-srcset="/assets/scene/clear-tall.webp" /><img data-src="/assets/scene/clear-wide.webp" alt="" /></picture>
+    <canvas id="drive"></canvas>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#top"><svg class="shield" viewBox="0 0 100 100" aria-hidden="true"><path fill="#f4f3ea" d="M50 2c9 6 25 8 37 1 5 9 12 20 11 38C96 70 74 88 50 98 26 88 4 70 2 41 1 23 8 12 13 3c12 7 28 5 37-1Z"/><path fill="#20457c" d="M6 36c0 32 21 48 44 57 23-9 44-25 44-57Z"/><path fill="#a8242f" d="M50 7c10 6 24 7 35 2 4 6 7 13 8 22H7c1-9 4-16 8-22 11 5 25 4 35-2Z"/><text x="50" y="72" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="35" letter-spacing="-1.5" fill="#f4f3ea">794</text></svg><span>Charlie</span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#hook-echo">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero container">
-      <p class="eyebrow">Hi there, I'm</p>
-      <h1>Charlie<span class="accent">.</span></h1>
-      <p class="tagline">
-        I'm a high school developer from <strong>Wisconsin</strong>. I build
-        web apps, browser tools, and games, mostly with
-        <span class="typed" aria-live="polite">TypeScript</span>.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">See my projects</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  <main id="main">
+    <section class="hero" id="top" data-view="hero">
+      <div class="hero-text">
+        <h1>I&rsquo;m Charlie. <span>I write code and watch the sky.</span></h1>
+        <p>I&rsquo;m a high school developer in Wisconsin and a certified SKYWARN storm spotter, and I want to study meteorology. <a href="#hook-echo">Hook&nbsp;Echo</a>, my severe weather dashboard, is where the two meet.</p>
+        <button class="spotter-toggle" type="button" aria-pressed="false" aria-controls="spotter" hidden>Label the storm</button>
       </div>
-      <ul class="stats">
-        <li><strong>50+</strong><span>GitHub repos</span></li>
-        <li><strong>4</strong><span>live sites</span></li>
-        <li><strong>2023</strong><span>started coding on GitHub</span></li>
+      <nav class="distance" aria-label="Projects on this page">
+        <ul>
+          <li><a href="#hook-echo"><span><strong>Hook Echo</strong> <small>severe weather map</small></span><b>1</b></a></li>
+          <li><a href="#multiplex"><span><strong>Multiplex</strong> <small>Interstate atlas</small></span><b>2</b></a></li>
+          <li><a href="#glint"><span><strong>Glint</strong> <small>screenshot studio</small></span><b>3</b></a></li>
+          <li><a href="#scouting"><span><strong>Scouting app</strong> <small>FRC robotics</small></span><b>4</b></a></li>
+        </ul>
+      </nav>
+      <ul class="spotter" id="spotter" aria-label="Parts of the storm" hidden>
+        <li data-at="0.6,15.3,0" data-dir="up"><div class="tag"><b>Overshooting top</b><span>The updraft punching past the anvil</span></div></li>
+        <li data-at="12,12.2,4" data-dir="up"><div class="tag"><b>Anvil</b><span>Ice blown downwind, to the northeast</span></div></li>
+        <li data-at="-9.5,5.6,-3" data-dir="up"><div class="tag"><b>Flanking line</b><span>New towers feeding in</span></div></li>
+        <li data-at="-3.4,1.3,-3" data-dir="down" data-side="left"><div class="tag"><b>Rain-free base</b><span>Where the air is rising</span></div></li>
+        <li data-at="0.9,0.75,-2.6" data-dir="down"><div class="tag"><b>Wall cloud</b><span>Watch this one for rotation</span></div></li>
+        <li data-at="9,2.6,3" data-dir="right"><div class="tag"><b>Rain core</b><span>Heavy rain and hail</span></div></li>
       </ul>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section container">
-      <h2 class="section-title"><span class="num">01</span> About me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I'm a student who loves building things for the web. What started as
-            HTML pages turned into full apps with databases, logins, maps, and
-            live data. I like projects that are useful (a screenshot editor, a
-            weather alert dashboard) and projects that are just fun (a
-            first-person liminal-space maze).
-          </p>
-          <p>
-            Outside of my own projects, I work on <strong>scouting for FRC Team
-            2506, Saber Robotics</strong>, helping our team collect and use match
-            data. I'm also really into <strong>weather</strong>, <strong>roads
-            and highways</strong>, and I know a <em>lot</em> about
-            <strong>roller coasters</strong>.
-          </p>
-          <p>Right now I'm learning <strong>C, C++, and Kotlin</strong>.</p>
+    <section class="about" id="about" data-view="about" aria-labelledby="about-h">
+      <div class="mast">
+        <header class="sign blue">
+          <div class="face"><h2 id="about-h">Rest area</h2><p>A little about me</p></div>
+        </header>
+        <div class="board about-board">
+          <div class="about-text">
+            <p class="lead">I&rsquo;m a certified SKYWARN spotter. That means I took the National Weather Service training on what to look for in a storm and how to report it.</p>
+            <p>I&rsquo;m also into interstates. My username, I-794, is a real one in Milwaukee, and that is why this whole site is a drive. The third thing is roller coasters, and I know a lot about roller coasters.</p>
+            <p>I started with plain HTML pages and worked up to apps with databases, logins, maps and live data. Most of it is JavaScript and TypeScript. Right now I&rsquo;m learning C, C++ and Kotlin. I use Claude as a coding partner on a lot of these projects, and the commit history shows where.</p>
+          </div>
+          <div class="strip">
+            <h3>Four years on an FRC robotics team</h3>
+            <ol>
+              <li>Design</li>
+              <li>Electrical</li>
+              <li>Programming</li>
+              <li aria-current="step">Business <span>I&rsquo;m here now</span></li>
+            </ol>
+          </div>
         </div>
-        <ul class="facts">
-          <li><span>📍</span> Wisconsin, USA</li>
-          <li><span>🎓</span> High school student</li>
-          <li><span>🤖</span> FRC Team 2506 scouting</li>
-          <li><span>🌪️</span> Weather nerd</li>
-          <li><span>🎢</span> Roller coaster expert</li>
-        </ul>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section container">
-      <h2 class="section-title"><span class="num">02</span> Projects</h2>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="app">Web apps</button>
-        <button class="filter" data-filter="game">Games</button>
-        <button class="filter" data-filter="tool">Tools & tweaks</button>
+    <!-- To add a project: copy one <article class="exit"> block, change the text, and swap the image. -->
+    <article class="exit" id="hook-echo" data-sign="Hook Echo" data-exit="1" aria-labelledby="hook-echo-h">
+      <div class="mast">
+        <header class="sign">
+          <p class="tab">Exit 1</p>
+          <div class="face"><div><h2 id="hook-echo-h">Hook Echo</h2><p>Severe weather dashboard</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
+        </header>
+        <div class="board">
+          <img src="/assets/shots/hook-echo.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Hook Echo home page. The headline says every warning, the second it is issued, next to a sweeping radar scope." />
+          <div class="board-text">
+            <p class="lead">Live National Weather Service alerts on a map, with animated radar and a notification when a new warning hits your saved spot. A hook echo is the shape a rotating storm makes on radar.</p>
+            <p class="links">
+            <a class="go" href="https://hook-echo.vercel.app" rel="noopener">Open Hook Echo</a>
+            <a class="link" href="https://github.com/I-794/Hook-Echo" rel="noopener">Code on GitHub</a>
+            </p>
+          </div>
+          <details class="case">
+            <summary><span class="when-shut">Read the case study</span><span class="when-open">Close the case study</span></summary>
+            <div class="case-body">
+              <section><h3>The problem</h3><p>When a storm is moving in, you need three things at once: what has been warned, what is on radar, and what it is doing outside right now. Hook Echo puts them on one screen.</p></section>
+              <section><h3>What I built</h3><p>A Next.js and TypeScript app with a full-screen MapLibre map. Warnings are color-coded, the sidebar sorts them by severity, and clicking one shows the full NWS text. It checks for new alerts every 60 seconds and can sound an alarm when a new warning covers your saved point.</p></section>
+              <section><h3>The hardest part</h3><p>Getting &ldquo;right now&rdquo; to be right. My first version took the current temperature from the NWS forecast, which covers a 12-hour block, so the number looked wrong. I switched it to the latest report from the nearest weather station, with other stations as backup, and moved the forecast to its own line.</p></section>
+            </div>
+          </details>
+        </div>
       </div>
-
-      <div class="projects-grid">
-        <article class="card featured" data-tags="app tool">
-          <div class="card-top"><span class="card-icon">📸</span><span class="badge live">Live</span></div>
-          <h3>SnapShotPro</h3>
-          <p>A screenshot studio that runs fully in your browser. Drop in a screen grab and add device mockups, backgrounds, annotations, color grading, and motion, then export. Free, with no account, and nothing gets uploaded.</p>
-          <ul class="tech"><li>JavaScript</li><li>PWA</li><li>Chrome extension</li></ul>
-          <div class="card-links">
-            <a href="https://snapshotpro.xyz" target="_blank" rel="noopener">Visit site ↗</a>
-            <a href="https://github.com/I-794/SnapShotPro" target="_blank" rel="noopener">Code</a>
+    </article>
+    <article class="exit" id="multiplex" data-sign="Multiplex" data-exit="2" aria-labelledby="multiplex-h">
+      <div class="mast">
+        <header class="sign">
+          <p class="tab">Exit 2</p>
+          <div class="face"><div><h2 id="multiplex-h">Multiplex</h2><p>An atlas of the Interstates</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
+        </header>
+        <div class="board">
+          <img src="/assets/shots/multiplex.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Multiplex home page. The headline says read the map by its numbers, next to a list of Interstates with their lengths." />
+          <div class="board-text">
+            <p class="lead">Look up an Interstate, decode what its number means, and read how the system was built. A multiplex is a stretch of road that carries two or more route numbers at once.</p>
+            <p class="links">
+            <a class="go" href="https://multiplex-one.vercel.app" rel="noopener">Open Multiplex</a>
+            <a class="link" href="https://github.com/I-794/Multiplex" rel="noopener">Code on GitHub</a>
+            </p>
           </div>
-        </article>
-
-        <article class="card featured" data-tags="app">
-          <div class="card-top"><span class="card-icon">🌪️</span></div>
-          <h3>Hook Echo</h3>
-          <p>A severe weather dashboard built around a map. It shows live National Weather Service alerts, animated radar, and current conditions, and sends browser notifications when a new warning hits your saved location.</p>
-          <ul class="tech"><li>Next.js</li><li>TypeScript</li><li>MapLibre</li><li>Tailwind</li></ul>
-          <div class="card-links">
-            <a href="https://github.com/I-794/Hook-Echo" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="app">
-          <div class="card-top"><span class="card-icon">💬</span></div>
-          <h3>Chorus</h3>
-          <p>Chat with GPT, Claude, and Gemini in one place. Every reply shows what it cost, and each user gets a daily spending cap and a rate limit.</p>
-          <ul class="tech"><li>Next.js</li><li>Postgres</li><li>Drizzle</li><li>Auth.js</li></ul>
-          <div class="card-links">
-            <a href="https://github.com/I-794/Chorus" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="app">
-          <div class="card-top"><span class="card-icon">📱</span></div>
-          <h3>iOS 27 Simulator</h3>
-          <p>An interactive iPhone you can use in the browser. It boots to a Lock Screen and runs a connected set of apps, a Siri-style assistant, Control Center, and gestures, all sharing one simulated OS state.</p>
-          <ul class="tech"><li>TypeScript</li><li>Vite</li><li>Vitest</li><li>Playwright</li></ul>
-          <div class="card-links">
-            <a href="https://github.com/I-794/iOS27Simulator" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="app">
-          <div class="card-top"><span class="card-icon">🗳️</span><span class="badge live">Live</span></div>
-          <h3>Voteorium</h3>
-          <p>Vote on everything. Submit items into categories, upvote or downvote them, and watch live leaderboards with Hot, Top, and New sorting, plus comment threads.</p>
-          <ul class="tech"><li>Next.js</li><li>Supabase</li><li>Tailwind</li></ul>
-          <div class="card-links">
-            <a href="https://voteorium.vercel.app" target="_blank" rel="noopener">Visit site ↗</a>
-            <a href="https://github.com/I-794/Voteorium" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="app">
-          <div class="card-top"><span class="card-icon">🛣️</span><span class="badge live">Live</span></div>
-          <h3>Multiplex</h3>
-          <p>A reference atlas for the U.S. Interstate Highway System, with a searchable route database, a route-number decoder, a history of the system, and a page for every route.</p>
-          <ul class="tech"><li>HTML</li><li>CSS</li><li>Node static generator</li></ul>
-          <div class="card-links">
-            <a href="https://interstate-index.vercel.app" target="_blank" rel="noopener">Visit site ↗</a>
-            <a href="https://github.com/I-794/Multiplex" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="game">
-          <div class="card-top"><span class="card-icon">🟨</span><span class="badge live">Live</span></div>
-          <h3>Liminal Space Generator</h3>
-          <p>Wander through a randomly generated fluorescent maze in first person while something hunts the halls. You can share the exact same maze by copying its link.</p>
-          <ul class="tech"><li>TypeScript</li><li>Vite</li><li>3D</li></ul>
-          <div class="card-links">
-            <a href="https://liminal-space-generator.vercel.app" target="_blank" rel="noopener">Play ↗</a>
-            <a href="https://github.com/I-794/LiminalSpaceGenerator" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="game">
-          <div class="card-top"><span class="card-icon">🚪</span></div>
-          <h3>Backrooms</h3>
-          <p>A Backrooms-inspired horror experience called "Threshold", built around eerie, endless, empty hallways.</p>
-          <ul class="tech"><li>Game</li><li>Horror</li></ul>
-          <div class="card-links">
-            <a href="https://github.com/I-794/backrooms" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="tool">
-          <div class="card-top"><span class="card-icon">🎨</span></div>
-          <h3>Discord Themes</h3>
-          <p>Custom color themes for Discord on iOS (Bunny, BT Loader, and Kettu), plus a small Python script that swaps colors across theme files.</p>
-          <ul class="tech"><li>JSON</li><li>Python</li></ul>
-          <div class="card-links">
-            <a href="https://github.com/I-794/iOSDiscordThemes" target="_blank" rel="noopener">iOS themes</a>
-            <a href="https://github.com/I-794/BunnyThemes" target="_blank" rel="noopener">Bunny themes</a>
-          </div>
-        </article>
-
-        <article class="card" data-tags="tool">
-          <div class="card-top"><span class="card-icon">🦋</span></div>
-          <h3>Fix Bluesky Shortcut</h3>
-          <p>An iOS Shortcut that fixes Bluesky links so they show proper previews when you share them in chats.</p>
-          <ul class="tech"><li>iOS Shortcuts</li></ul>
-          <div class="card-links">
-            <a href="https://github.com/I-794/Fix-Bluesky-Shortcut" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
+          <details class="case">
+            <summary><span class="when-shut">Read the case study</span><span class="when-open">Close the case study</span></summary>
+            <div class="case-body">
+              <section><h3>The problem</h3><p>Interstate numbers follow a pattern that nobody explains to you. Odd routes run north-south, even routes run east-west, and a three-digit route borrows its last two digits from its parent.</p></section>
+              <section><h3>What I built</h3><p>A site with a searchable route database, a decoder for any number you type, a map by state, and a page for every route I have documented. A small script I run with Node turns the data files into all of the pages. It uses no framework and no packages.</p></section>
+              <section><h3>The hardest part</h3><p>Getting the facts right. A check of 52 routes against published sources turned up 12 that needed fixing. Most of those were dates, where I had the year a road was built instead of the year it became an Interstate.</p></section>
+            </div>
+          </details>
+        </div>
       </div>
+    </article>
+    <article class="exit" id="glint" data-sign="Glint" data-exit="3" aria-labelledby="glint-h">
+      <div class="mast">
+        <header class="sign">
+          <p class="tab">Exit 3</p>
+          <div class="face"><div><h2 id="glint-h">Glint</h2><p>Screenshot studio</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
+        </header>
+        <div class="board">
+          <img src="/assets/shots/glint.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Glint editor with a storm photo loaded and the background tools open." />
+          <div class="board-text">
+            <p class="lead">Drop in a screenshot, put a frame and a background on it, mark it up, and export it. It started as SnapShotPro, a whole editor in one HTML file. I outgrew that and rebuilt it as a real app.</p>
+            <p class="links">
+            <a class="go" href="https://snapshotpro.xyz" rel="noopener">Open Glint</a>
+            <a class="link" href="https://github.com/I-794/Glint" rel="noopener">Code on GitHub</a>
+            <a class="link" href="https://github.com/I-794/SnapShot-Pro" rel="noopener">The original SnapShotPro</a>
+            </p>
+          </div>
+          <details class="case">
+            <summary><span class="when-shut">Read the case study</span><span class="when-open">Close the case study</span></summary>
+            <div class="case-body">
+              <section><h3>The problem</h3><p>A raw screenshot rarely looks ready to share, and fixing that should not take an account or an upload.</p></section>
+              <section><h3>What I built</h3><p>SnapShotPro came first: frames, backgrounds, arrows, layers and a blur for private info, all in one file. When one file stopped being enough, I rebuilt it in plain JavaScript and Vite. Glint adds 3D device mockups you can turn, GIF and video export, share links and a Chrome extension. Your images stay on your device unless you pick a cloud feature.</p></section>
+              <section><h3>The hardest part</h3><p>Changing the name without losing anyone&rsquo;s work. Version 36 renamed SnapShotPro to Glint, but saved projects still sat under the old name in people&rsquo;s browsers, so the app copies them over the first time it opens.</p></section>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
 
-      <p class="more">
-        There's more on GitHub, including ChatRooms, a notes app, and a road trip planner:
-        <a href="https://github.com/I-794?tab=repositories" target="_blank" rel="noopener">see all my repos ↗</a>
-      </p>
+    <article class="exit left" id="scouting" data-sign="Scouting app" data-exit="4" data-next="Next left" aria-labelledby="scouting-h">
+      <div class="mast">
+        <header class="sign">
+          <p class="tab"><span class="left-tag">Left</span> Exit 4</p>
+          <div class="face"><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg><div><h2 id="scouting-h">Scouting app</h2><p>FRC robotics, 2026 season</p></div></div>
+        </header>
+        <div class="board">
+          <figure class="relay">
+            <ol>
+              <li>
+                <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="8" width="104" height="74" rx="7"/><path d="M22 26h44M22 40h30M22 54h38M22 68h22"/><rect x="78" y="22" width="22" height="12" rx="2" class="on"/><rect x="78" y="42" width="22" height="12" rx="2"/><rect x="78" y="62" width="22" height="8" rx="2"/></svg>
+                <span>A scout logs the match on a tablet</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 120 90" aria-hidden="true"><path class="on" d="M27 12h22v22H27zM71 12h22v22H71zM27 56h22v22H27z"/><path class="fill" d="M34 19h8v8h-8zM78 19h8v8h-8zM34 63h8v8h-8zM57 12h6v10h-6zM57 28h6v6h-6zM27 42h10v6H27zM43 42h8v6h-8zM57 42h6v12h-6zM71 42h12v6H71zM88 42h5v14h-5zM71 56h8v8h-8zM57 62h6v16h-6zM71 72h14v6H71zM88 66h5v12h-5z"/></svg>
+                <span>The app packs it into one QR code</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="38" y="5" width="44" height="80" rx="7"/><path d="M47 22h26M47 34h26M47 46h18"/><path class="on" d="m49 63 7 7 14-15"/></svg>
+                <span>A phone scans it and the form is already filled in</span>
+              </li>
+            </ol>
+          </figure>
+          <div class="board-text">
+            <p class="lead">An Android app for writing down what every robot does in every match. This one is a team build, and teammates wrote most of the code.</p>
+          </div>
+          <details class="case">
+            <summary><span class="when-shut">Read the case study</span><span class="when-open">Close the case study</span></summary>
+            <div class="case-body">
+              <section><h3>The problem</h3><p>Scouting data starts out on a bunch of tablets in the stands, and it is only useful once it is all in one place.</p></section>
+              <section><h3>What we built</h3><p>A Kotlin app for tablets. A scout picks a match and a team, logs the shooting, the climb and the robot&rsquo;s strategy, and gets a QR code. Scanning it opens a Google Form with the answers filled in. My commits are the scout list, label fixes and the README.</p></section>
+              <section><h3>The hardest part</h3><p>Keeping the QR code current. Scouts can go back and fix an entry, so the code has to be rebuilt with the new numbers, and it should not appear at all when there is nothing to send.</p></section>
+              <p class="note">The repo is private and has students&rsquo; names in it, so there is no link or screenshot here.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <section class="more" id="more" data-view="more" data-sign="Smaller projects" data-exit="5-7" data-next="Next 3 exits" aria-labelledby="more-h">
+      <div class="mast">
+        <header class="sign">
+          <div class="face"><div><h2 id="more-h">Smaller projects</h2><p>Next 3 exits</p></div></div>
+        </header>
+        <div class="board">
+          <ul class="ramps">
+          <li>
+            <details class="ramp" id="liminal">
+              <summary><span class="num">5</span><span class="ramp-name"><strong>Liminal Space Generator</strong><span>An endless maze, in first person</span></span></summary>
+              <div class="ramp-body">
+                <div>
+                  <img src="/assets/shots/liminal.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Liminal Space Generator title screen: yellow walls and the words an endless room you&rsquo;ll never map." />
+                  <p class="links">
+                    <a class="go" href="https://liminal-space-generator.vercel.app" rel="noopener">Walk in</a>
+                    <a class="link" href="https://github.com/I-794/LiminalSpaceGenerator" rel="noopener">Code on GitHub</a>
+                  </p>
+                </div>
+                <div>
+                  <h3>The problem</h3><p>You can&rsquo;t save an endless maze, so it has to be made up while you walk. It also has to be the same maze when you turn around.</p>
+                  <h3>What I built</h3><p>A browser game in TypeScript and three.js. Rooms load around you and unload behind you, something else is in there with you, and the link holds a seed, so you can send someone the exact same maze.</p>
+                  <h3>The hardest part</h3><p>Making the walls line up. Each shared wall gets its own random number based on the two rooms it sits between. That way both rooms agree on where the doorway is, no matter which one loads first.</p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="ramp" id="ios27">
+              <summary><span class="num">6</span><span class="ramp-name"><strong>iOS 27 Simulator</strong><span>An iPhone in a browser tab</span></span></summary>
+              <div class="ramp-body">
+                <div>
+                  <img src="/assets/shots/ios27.webp" width="960" height="600" loading="lazy" decoding="async" alt="The iOS 27 Simulator showing a home screen with app icons and a weather widget." />
+                  <p class="links">
+                    <a class="go" href="https://ios27simulator.vercel.app" rel="noopener">Pick it up</a>
+                    <a class="link" href="https://github.com/I-794/iOS27Simulator" rel="noopener">Code on GitHub</a>
+                  </p>
+                </div>
+                <div>
+                  <h3>The problem</h3><p>A mockup shows you one screen. A phone is a lot of apps that know about each other.</p>
+                  <h3>What I built</h3><p>A simulated iPhone with a Lock Screen, Control Center, gestures, a Siri-style assistant and a full set of apps. It is an unofficial recreation with original artwork, and it was made with Claude.</p>
+                  <h3>The hardest part</h3><p>Keeping every app in sync. They all read from one shared state, so a reminder you ask Siri for shows up in Reminders, and playing a song updates the Lock Screen and the Dynamic Island.</p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="ramp" id="chorus">
+              <summary><span class="num">7</span><span class="ramp-name"><strong>Chorus</strong><span>Three AI models, one chat</span></span></summary>
+              <div class="ramp-body">
+                <div>
+                  <img src="/assets/shots/chorus.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Chorus sign-in page. The headline says ask every AI model from one chat, next to a price list for each model." />
+                  <p class="links">
+                    <a class="go" href="https://github.com/I-794/Chorus" rel="noopener">Code on GitHub</a>
+                  </p>
+                </div>
+                <div>
+                  <h3>The problem</h3><p>AI models charge by the token, and a chat window doesn&rsquo;t usually tell you what a reply just cost.</p>
+                  <h3>What I built</h3><p>One chat for GPT, Claude and Gemini that shows the price of every reply. Each account gets a daily spending cap and a messages-per-minute limit. Built with Next.js and Postgres. It is not deployed yet, so there is only code to look at.</p>
+                  <h3>The hardest part</h3><p>Making the cap actually hold. Before it calls a model, the server sets aside the most that reply could cost. If that would break the cap, it says no. When the reply is done, the real cost replaces the estimate.</p>
+                </div>
+              </div>
+            </details>
+          </li>
+          </ul>
+          <p class="elsewhere">Also on GitHub: <a href="https://github.com/I-794/backrooms" rel="noopener">Backrooms</a>, a horror game about empty hallways; <a href="https://github.com/I-794/iOSDiscordThemes" rel="noopener">Discord themes for iOS</a>; <a href="https://github.com/I-794/Fix-Bluesky-Shortcut" rel="noopener">a Shortcut that fixes Bluesky previews</a>; and <a href="https://github.com/I-794?tab=repositories" rel="noopener">everything else</a>.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section container">
-      <h2 class="section-title"><span class="num">03</span> Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li class="learning">C</li><li class="learning">C++</li><li class="learning">Kotlin</li></ul>
+    <section class="contact" id="contact" data-view="contact" data-sign="Contact" data-exit="8" data-next="Exit only" aria-labelledby="contact-h">
+      <div class="contact-in mast">
+        <header class="sign">
+          <p class="tab">Exit 8</p>
+          <div class="face"><div><h2 id="contact-h">Say hi</h2><p>Storms, robots, roads or code</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
+          <p class="only">Exit only</p>
+        </header>
+        <div class="board">
+          <div class="mail">
+            <a class="mail-link" href="mailto:cplichterman@proton.me">cplichterman@proton.me</a>
+            <button class="copy" type="button" data-copy="cplichterman@proton.me" hidden>Copy</button>
+            <span class="copied" role="status"></span>
+          </div>
+          <ul class="elsewhere-links">
+            <li><a href="https://github.com/I-794" rel="me noopener">GitHub <span>I-794</span></a></li>
+            <li><a href="https://youtube.com/@WhyLifeIs4" rel="me noopener">YouTube <span>WhyLifeIs4</span></a></li>
+            <li><a href="https://x.com/whylifeis4" rel="me noopener">X <span>whylifeis4</span></a></li>
+            <li><a href="https://instagram.com/whylifeis4" rel="me noopener">Instagram <span>whylifeis4</span></a></li>
+          </ul>
         </div>
-        <div class="skill-group">
-          <h3>Frameworks</h3>
-          <ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Vite</li></ul>
-        </div>
-        <div class="skill-group">
-          <h3>Data & Backend</h3>
-          <ul class="chips"><li>Postgres</li><li>Supabase</li><li>Drizzle ORM</li><li>REST APIs</li></ul>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <ul class="chips"><li>Git & GitHub</li><li>Vercel</li><li>Playwright</li><li>Vitest</li></ul>
-        </div>
-      </div>
-      <p class="legend"><span class="dot"></span> = currently learning</p>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section container">
-      <h2 class="section-title"><span class="num">04</span> Contact</h2>
-      <div class="contact-card">
-        <p class="contact-lead">Want to talk about a project, robotics, or weather? Send me a message!</p>
-        <div class="email-row">
-          <a class="btn btn-primary" href="mailto:cplichterman@proton.me">✉️ cplichterman@proton.me</a>
-          <button class="btn btn-ghost copy-btn" data-copy="cplichterman@proton.me">Copy email</button>
-        </div>
-        <ul class="socials">
-          <li><a href="https://github.com/I-794" target="_blank" rel="noopener"><span>GitHub</span>@I-794</a></li>
-          <li><a href="https://twitter.com/whylifeis4" target="_blank" rel="noopener"><span>X / Twitter</span>@whylifeis4</a></li>
-          <li><a href="https://instagram.com/whylifeis4" target="_blank" rel="noopener"><span>Instagram</span>@whylifeis4</a></li>
-          <li><a href="https://youtube.com/@WhyLifeIs4" target="_blank" rel="noopener"><span>YouTube</span>@WhyLifeIs4</a></li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <p>© <span id="year">2026</span> Charlie · Built with HTML, CSS & JavaScript</p>
-    <a href="#top">Back to top ↑</a>
+  <footer class="foot">
+    <p>The storm is a classic supercell seen from the south, drawn live in your browser with WebGL and no libraries. It turns counterclockwise, like most supercells in the Northern Hemisphere.</p>
+    <p>This is a drawing, not a forecast. For real warnings, go to <a href="https://www.weather.gov" rel="noopener">weather.gov</a>.</p>
   </footer>
 
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <!-- The dashboard. Hidden until the script fills it, because everything in it is live. -->
+  <aside class="dash" aria-label="Dashboard" hidden>
+    <a class="next" href="#about"><span class="next-label">Next stop</span><strong>Rest area</strong></a>
+    <button class="chip" type="button" popovertarget="exits" aria-label="All exits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Exits</span></button>
+    <button class="chip wx" type="button" popovertarget="wx" hidden><span class="wx-temp"></span><span class="wx-text"></span><span class="vh">weather details</span></button>
+    <a class="now" hidden><img alt="" width="40" height="40" /><span><small></small><strong></strong></span></a>
+    <button class="chip pause" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg><span class="vh">Pause the scene</span></button>
+  </aside>
+  <nav class="glass-pop" id="exits" popover aria-label="All exits">
+    <ul>
+      <li><a href="#top"><span>Start</span></a></li>
+      <li><a href="#about"><span>Rest area</span></a></li>
+      <li><a href="#hook-echo"><b>1</b><span>Hook Echo</span></a></li>
+      <li><a href="#multiplex"><b>2</b><span>Multiplex</span></a></li>
+      <li><a href="#glint"><b>3</b><span>Glint</span></a></li>
+      <li><a href="#scouting"><b>4</b><span>Scouting app</span></a></li>
+      <li><a href="#more"><b>5</b><span>Smaller projects, 5 to 7</span></a></li>
+      <li><a href="#contact"><b>8</b><span>Contact</span></a></li>
+    </ul>
+  </nav>
+  <div class="glass-pop" id="wx" popover role="group" aria-label="Milwaukee weather"></div>
 </body>
 </html>
