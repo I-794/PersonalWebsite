@@ -14,7 +14,7 @@ const STOPS = [
   { id: "about", drive: 0.18, still: "far", wide: LEFT, phone: PHONE },
   { id: "hook-echo", drive: 0.32, still: "far", wide: RIGHT, phone: PHONE },
   { id: "multiplex", drive: 0.45, still: "near", wide: RIGHT, phone: PHONE },
-  { id: "snapshotpro", drive: 0.58, still: "near", wide: RIGHT, phone: PHONE },
+  { id: "glint", drive: 0.58, still: "near", wide: RIGHT, phone: PHONE },
   { id: "scouting", drive: 0.7, still: "near", wide: LEFT, phone: { ...PHONE, zoom: 0.76 } },
   { id: "more", drive: 0.82, still: "near", wide: RIGHT, phone: { ...PHONE, zoom: 0.66 } },
   { id: "contact", drive: 1, still: "clear", wide: { vx: 0.52, vy: 0.74, zoom: 1.1 }, phone: { vx: 0.5, vy: 0.76, zoom: 0.62 } },

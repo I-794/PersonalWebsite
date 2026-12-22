@@ -32,7 +32,7 @@ const dash = $(".dash"), next = $(".next"), canPop = "popover" in HTMLElement.pr
 dash.hidden = false;
 if (!canPop) $$("[popovertarget]", dash).forEach((b) => b.remove());
 $$("#exits a").forEach((a) => a.addEventListener("click", () => $("#exits").hidePopover?.()));
-const stops = ["about", "hook-echo", "multiplex", "snapshotpro", "scouting", "more", "contact"].map((id) => {
+const stops = ["about", "hook-echo", "multiplex", "glint", "scouting", "more", "contact"].map((id) => {
   const el = document.getElementById(id);
   return { id, sign: $(".sign", el), name: el.dataset.sign || "Rest area", label: el.dataset.exit ? "Exit " + el.dataset.exit.replace("-", " to ") : "Next stop" };
 });

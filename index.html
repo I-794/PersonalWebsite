@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Charlie | Developer and storm spotter in Wisconsin</title>
-  <meta name="description" content="Charlie is a high school developer in Wisconsin and a certified SKYWARN spotter who wants to study meteorology. See Hook Echo, Multiplex, SnapShotPro and more." />
+  <meta name="description" content="Charlie is a high school developer in Wisconsin and a certified SKYWARN spotter who wants to study meteorology. See Hook Echo, Multiplex, Glint and more." />
   <meta name="theme-color" content="#22303f" />
   <meta name="color-scheme" content="dark" />
   <meta property="og:type" content="website" />
@@ -54,7 +54,7 @@
         <ul>
           <li><a href="#hook-echo"><span><strong>Hook Echo</strong> <small>severe weather map</small></span><b>1</b></a></li>
           <li><a href="#multiplex"><span><strong>Multiplex</strong> <small>Interstate atlas</small></span><b>2</b></a></li>
-          <li><a href="#snapshotpro"><span><strong>SnapShotPro</strong> <small>screenshot editor</small></span><b>3</b></a></li>
+          <li><a href="#glint"><span><strong>Glint</strong> <small>screenshot studio</small></span><b>3</b></a></li>
           <li><a href="#scouting"><span><strong>Scouting app</strong> <small>FRC Team 2506</small></span><b>4</b></a></li>
         </ul>
       </nav>
@@ -145,27 +145,28 @@
         </div>
       </div>
     </article>
-    <article class="exit" id="snapshotpro" data-sign="SnapShotPro" data-exit="3" aria-labelledby="snapshotpro-h">
+    <article class="exit" id="glint" data-sign="Glint" data-exit="3" aria-labelledby="glint-h">
       <div class="mast">
         <header class="sign">
           <p class="tab">Exit 3</p>
-          <div class="face"><div><h2 id="snapshotpro-h">SnapShotPro</h2><p>Screenshot editor in one file</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
+          <div class="face"><div><h2 id="glint-h">Glint</h2><p>Screenshot studio</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
         </header>
         <div class="board">
-          <img src="/assets/shots/snapshotpro.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The SnapShotPro editor with a picture of this site&rsquo;s storm loaded, a dark gradient behind it, and panels for tools and layers." />
+          <img src="/assets/shots/glint.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Glint editor with a storm photo loaded and the background tools open." />
           <div class="board-text">
-            <p class="lead">Drop in a screenshot, put a frame and a background on it, mark it up, and export it. The whole editor is one HTML file, so there is nothing to install.</p>
+            <p class="lead">Drop in a screenshot, put a frame and a background on it, mark it up, and export it. It started as SnapShotPro, a whole editor in one HTML file. I outgrew that and rebuilt it as a real app.</p>
             <p class="links">
-            <a class="go" href="https://github.com/I-794/SnapShot-Pro" rel="noopener">Code on GitHub</a>
-            <a class="link" href="#glint" rel="noopener">See what it became</a>
+            <a class="go" href="https://snapshotpro.xyz" rel="noopener">Open Glint</a>
+            <a class="link" href="https://github.com/I-794/Glint" rel="noopener">Code on GitHub</a>
+            <a class="link" href="https://github.com/I-794/SnapShot-Pro" rel="noopener">The original SnapShotPro</a>
             </p>
           </div>
           <details class="case">
             <summary><span class="when-shut">Read the case study</span><span class="when-open">Close the case study</span></summary>
             <div class="case-body">
               <section><h3>The problem</h3><p>A raw screenshot rarely looks ready to share, and fixing that should not take an account or an upload.</p></section>
-              <section><h3>What I built</h3><p>An editor with macOS, Windows, iPhone and browser frames, four kinds of backgrounds, arrows and numbered callouts, 3D tilt, layers, and tools to blur private info. It exports PNG, JPEG and WebP, and it all runs in your browser.</p></section>
-              <section><h3>The hardest part</h3><p>Knowing when to back out. Version 4 started as an AI update. I merged it, fixed a stray script tag that had cut the new code off, and then reverted the whole thing. The version 4 that shipped is about editing instead: layers, a history you can scrub through, zoom, and a command palette.</p></section>
+              <section><h3>What I built</h3><p>SnapShotPro came first: frames, backgrounds, arrows, layers and a blur for private info, all in one file. When one file stopped being enough, I rebuilt it in plain JavaScript and Vite. Glint adds 3D device mockups you can turn, GIF and video export, share links and a Chrome extension. Your images stay on your device unless you pick a cloud feature.</p></section>
+              <section><h3>The hardest part</h3><p>Changing the name without losing anyone&rsquo;s work. Version 36 renamed SnapShotPro to Glint, but saved projects still sat under the old name in people&rsquo;s browsers, so the app copies them over the first time it opens.</p></section>
             </div>
           </details>
         </div>
@@ -211,35 +212,16 @@
       </div>
     </article>
 
-    <section class="more" id="more" data-view="more" data-sign="Smaller projects" data-exit="5-9" data-next="Next 5 exits" aria-labelledby="more-h">
+    <section class="more" id="more" data-view="more" data-sign="Smaller projects" data-exit="5-7" data-next="Next 3 exits" aria-labelledby="more-h">
       <div class="mast">
         <header class="sign">
-          <div class="face"><div><h2 id="more-h">Smaller projects</h2><p>Next 5 exits</p></div></div>
+          <div class="face"><div><h2 id="more-h">Smaller projects</h2><p>Next 3 exits</p></div></div>
         </header>
         <div class="board">
           <ul class="ramps">
           <li>
-            <details class="ramp" id="glint">
-              <summary><span class="num">5</span><span class="ramp-name"><strong>Glint</strong><span>A full screenshot studio</span></span></summary>
-              <div class="ramp-body">
-                <div>
-                  <img src="/assets/shots/glint.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Glint editor with a storm photo loaded and the background tools open." />
-                  <p class="links">
-                    <a class="go" href="https://snapshotpro.xyz" rel="noopener">Open Glint</a>
-                    <a class="link" href="https://github.com/I-794/Glint" rel="noopener">Code on GitHub</a>
-                  </p>
-                </div>
-                <div>
-                  <h3>The problem</h3><p>SnapShotPro kept growing, and one HTML file stopped being enough.</p>
-                  <h3>What I built</h3><p>The same idea rebuilt as a proper app in plain JavaScript and Vite. It adds 3D device mockups you can turn, GIF and video export, share links and a Chrome extension. Your images stay on your device unless you pick a cloud feature.</p>
-                  <h3>The hardest part</h3><p>Changing the name without losing anyone&rsquo;s work. Version 36 renamed SnapShotPro to Glint, but saved projects still sat under the old name in people&rsquo;s browsers, so the app copies them over the first time it opens.</p>
-                </div>
-              </div>
-            </details>
-          </li>
-          <li>
             <details class="ramp" id="liminal">
-              <summary><span class="num">6</span><span class="ramp-name"><strong>Liminal Space Generator</strong><span>An endless maze, in first person</span></span></summary>
+              <summary><span class="num">5</span><span class="ramp-name"><strong>Liminal Space Generator</strong><span>An endless maze, in first person</span></span></summary>
               <div class="ramp-body">
                 <div>
                   <img src="/assets/shots/liminal.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Liminal Space Generator title screen: yellow walls and the words an endless room you&rsquo;ll never map." />
@@ -258,7 +240,7 @@
           </li>
           <li>
             <details class="ramp" id="ios27">
-              <summary><span class="num">7</span><span class="ramp-name"><strong>iOS 27 Simulator</strong><span>An iPhone in a browser tab</span></span></summary>
+              <summary><span class="num">6</span><span class="ramp-name"><strong>iOS 27 Simulator</strong><span>An iPhone in a browser tab</span></span></summary>
               <div class="ramp-body">
                 <div>
                   <img src="/assets/shots/ios27.webp" width="960" height="600" loading="lazy" decoding="async" alt="The iOS 27 Simulator showing a home screen with app icons and a weather widget." />
@@ -276,27 +258,8 @@
             </details>
           </li>
           <li>
-            <details class="ramp" id="voteorium">
-              <summary><span class="num">8</span><span class="ramp-name"><strong>Voteorium</strong><span>Vote on anything</span></span></summary>
-              <div class="ramp-body">
-                <div>
-                  <img src="/assets/shots/voteorium.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Voteorium home page. The headline says vote on everything, watch the best rise." />
-                  <p class="links">
-                    <a class="go" href="https://voteorium.vercel.app" rel="noopener">Open Voteorium</a>
-                    <a class="link" href="https://github.com/I-794/Voteorium" rel="noopener">Code on GitHub</a>
-                  </p>
-                </div>
-                <div>
-                  <h3>The problem</h3><p>If a leaderboard only counts votes, whatever got there first stays on top forever.</p>
-                  <h3>What I built</h3><p>A voting site in Next.js and Supabase with categories, comments, and Hot, Top and New sorting. In Hot, an item needs about ten times the score to stay ahead of something 12 hours newer.</p>
-                  <h3>The hardest part</h3><p>Keeping the counts honest. Your browser never gets to write a score. It sends a vote, a trigger inside the database does the counting, and each person gets one vote per item.</p>
-                </div>
-              </div>
-            </details>
-          </li>
-          <li>
             <details class="ramp" id="chorus">
-              <summary><span class="num">9</span><span class="ramp-name"><strong>Chorus</strong><span>Three AI models, one chat</span></span></summary>
+              <summary><span class="num">7</span><span class="ramp-name"><strong>Chorus</strong><span>Three AI models, one chat</span></span></summary>
               <div class="ramp-body">
                 <div>
                   <img src="/assets/shots/chorus.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Chorus sign-in page. The headline says ask every AI model from one chat, next to a price list for each model." />
@@ -313,15 +276,15 @@
             </details>
           </li>
           </ul>
-          <p class="elsewhere">Also on GitHub: <a href="https://github.com/I-794/backrooms" rel="noopener">Backrooms</a>, a horror game about empty hallways; <a href="https://github.com/I-794/iOSDiscordThemes" rel="noopener">Discord themes for iOS</a>; <a href="https://github.com/I-794/Fix-Bluesky-Shortcut" rel="noopener">a Shortcut that fixes Bluesky previews</a>; and <a href="https://github.com/I-794?tab=repositories" rel="noopener">everything else</a>.</p>
+          <p class="elsewhere">The rest of my code is <a href="https://github.com/I-794?tab=repositories" rel="noopener">on GitHub</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contact" data-view="contact" data-sign="Contact" data-exit="10" data-next="Exit only" aria-labelledby="contact-h">
+    <section class="contact" id="contact" data-view="contact" data-sign="Contact" data-exit="8" data-next="Exit only" aria-labelledby="contact-h">
       <div class="contact-in mast">
         <header class="sign">
-          <p class="tab">Exit 10</p>
+          <p class="tab">Exit 8</p>
           <div class="face"><div><h2 id="contact-h">Say hi</h2><p>Storms, robots, roads or code</p></div><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 33 15M16 11h21v21" /></svg></div>
           <p class="only">Exit only</p>
         </header>
@@ -334,8 +297,6 @@
           <ul class="elsewhere-links">
             <li><a href="https://github.com/I-794" rel="me noopener">GitHub <span>I-794</span></a></li>
             <li><a href="https://youtube.com/@WhyLifeIs4" rel="me noopener">YouTube <span>WhyLifeIs4</span></a></li>
-            <li><a href="https://x.com/whylifeis4" rel="me noopener">X <span>whylifeis4</span></a></li>
-            <li><a href="https://instagram.com/whylifeis4" rel="me noopener">Instagram <span>whylifeis4</span></a></li>
           </ul>
         </div>
       </div>
@@ -361,10 +322,10 @@
       <li><a href="#about"><span>Rest area</span></a></li>
       <li><a href="#hook-echo"><b>1</b><span>Hook Echo</span></a></li>
       <li><a href="#multiplex"><b>2</b><span>Multiplex</span></a></li>
-      <li><a href="#snapshotpro"><b>3</b><span>SnapShotPro</span></a></li>
+      <li><a href="#glint"><b>3</b><span>Glint</span></a></li>
       <li><a href="#scouting"><b>4</b><span>Scouting app</span></a></li>
-      <li><a href="#more"><b>5</b><span>Smaller projects, 5 to 9</span></a></li>
-      <li><a href="#contact"><b>10</b><span>Contact</span></a></li>
+      <li><a href="#more"><b>5</b><span>Smaller projects, 5 to 7</span></a></li>
+      <li><a href="#contact"><b>8</b><span>Contact</span></a></li>
     </ul>
   </nav>
   <div class="glass-pop" id="wx" popover role="group" aria-label="Milwaukee weather"></div>
